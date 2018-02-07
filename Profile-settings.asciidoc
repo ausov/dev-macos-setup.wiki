@@ -1,0 +1,80 @@
+# Bash profile settings
+
+The `~/.bashrc`:
+
+```sh
+#!/usr/bin/env bash
+
+# Personalization
+#export EMAIL=yours@example.com
+#export DEBFULLNAME="Firstname Lastname"
+#export DEBEMAIL=$EMAIL
+
+# Paths
+export PATH="$PATH:$HOME/opt/bin"
+export PATH="/usr/local/sbin:$PATH"
+
+# Python
+export PATH="$HOME/Library/Python/2.7/bin:$PATH"
+
+# Node.js
+export NOKOGIRI_USE_SYSTEM_LIBRARIES=1
+export NODE_PATH="$HOME/.node_modules"
+PATH="$NODE_PATH/bin:$PATH"
+
+# Ruby
+GEM_HOME="$HOME/.gem"
+export PATH="$HOME/.gem/ruby/2.3.0/bin:$PATH"
+
+# GCLOUD
+[ -f "$HOME/opt/google-cloud-sdk/path.bash.inc" ] && . "$HOME/opt/google-cloud-sdk/path.bash.inc"
+```
+
+The `~/.bash_profile`:
+
+```sh
+#!/usr/bin/env bash
+
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
+[ -f "$HOME/.bash_aliases" ] && . "$HOME/.bash_aliases"
+[ -f /usr/local/etc/bash_completion ] && . /usr/local/etc/bash_completion
+
+# GCLOUD
+[ -f "$HOME/opt/google-cloud-sdk/completion.bash.inc" ] && . "$HOME/opt/google-cloud-sdk/completion.bash.inc"
+```
+
+The `~/.bash_aliases`:
+
+```sh
+#!/usr/bin/env bash
+
+# Passwords
+alias passgen-b64='openssl rand -base64'
+alias passgen-strong='</dev/urandom tr -dc "A-Za-z0-9!#*%&/+" | head -c32; echo ""'
+alias passgen='</dev/urandom tr -dc "A-Za-z0-9_" | head -c32; echo ""'
+
+alias uuidgen-base32='uuid | tr -d "-" | xxd -r -p | base32 | tr "[:upper:]" "[:lower:]" | tr -d "="'
+alias uuidgen-base64='uuid | tr -d "-" | xxd -r -p | base64 | tr -d "=" | tr "+/" "-_"'
+alias uuid-to-base32='tr -d - | xxd -r -p  | base32 | tr -d = | tr [:upper:] [:lower:]'
+
+# AWS
+alias ecr-login='eval $(aws ecr get-login)'
+
+# Docker
+alias d-top='docker stats $(docker ps --format={{.Names}})'
+
+# K8s
+alias mk='minikube'
+alias mk-docker='eval $(minikube docker-env)'
+alias mk-start='minikube start; eval $(minikube docker-env)'
+alias k='kubectl'
+
+# Cassandra on Minikube
+alias cql='cqlsh --cqlversion=3.4.2 192.168.99.100'
+
+# HSQLDB
+alias hsqltool='java -jar ~/opt/hsqldb/lib/sqltool.jar'
+
+# Network
+alias dns-flush='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
+```
